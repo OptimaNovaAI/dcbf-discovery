@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discovery | Kirra Jarratt &amp; OptimaNova AI</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000C65">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000C65; --lift:rgba(255,255,255,.05); --lift2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.26);
+  --blue:#009BFD; --magenta:#CA25B7;
+  --paper:#F2F5FF; --mute:#98A4CC; --dim:#6E7CAA; --ok:#3DD68C;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --tap:44px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--ink);
+  background-image:radial-gradient(1100px 700px at 84% -14%,rgba(202,37,183,.17),transparent 62%),
+                   radial-gradient(900px 620px at 4% 106%,rgba(0,155,253,.15),transparent 60%);
+  background-attachment:fixed;color:var(--paper);font-family:var(--sans);font-weight:300;
+  line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+.shell{max-width:1140px;margin:0 auto;padding:36px 26px 90px;display:grid;grid-template-columns:225px 1fr;gap:56px;align-items:start}
+@media(max-width:920px){.shell{grid-template-columns:1fr;gap:18px;padding:0 16px 80px}}
+
+/* ---------- rail ---------- */
+.rail{position:sticky;top:36px}
+@media(max-width:920px){
+  .rail{position:sticky;top:0;z-index:60;background:rgba(0,6,46,.95);backdrop-filter:blur(16px);
+    margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:28px}
+.brand img{width:32px;height:33px;display:block}
+.brand span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:500}
+@media(max-width:920px){.brand{margin-bottom:9px;gap:9px}.brand img{width:26px;height:27px}}
+.ledger{list-style:none;position:relative}
+.ledger::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:var(--line)}
+#fill{position:absolute;left:9px;top:8px;width:1px;background:linear-gradient(180deg,var(--magenta),var(--blue));height:0;transition:height .5s cubic-bezier(.4,0,.2,1)}
+.ledger li{position:relative;padding:0 0 14px 30px;font-size:12.5px;color:var(--dim);cursor:pointer;line-height:1.3;transition:color .2s}
+.ledger li:hover{color:var(--mute)}
+.ledger li::before{content:"";position:absolute;left:5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--ink);border:1px solid var(--line);transition:all .3s}
+.ledger li.done{color:var(--mute)} .ledger li.done::before{background:var(--blue);border-color:var(--blue)}
+.ledger li.here{color:var(--paper);font-weight:500}
+.ledger li.here::before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 0 4px rgba(202,37,183,.22)}
+@media(max-width:920px){
+  .ledger{display:flex;gap:3px}.ledger::before,#fill{display:none}
+  .ledger li{padding:0;flex:1;height:3px;border-radius:2px;background:var(--line);font-size:0;min-width:0}
+  .ledger li::before{display:none}.ledger li.done{background:var(--blue)}.ledger li.here{background:var(--magenta)}
+}
+.saved{margin-top:20px;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}.saved i{width:5px;height:5px;border-radius:50%;background:var(--ok);flex:none}
+@media(max-width:920px){.saved{margin-top:7px;font-size:10px}}
+
+/* ---------- panels ---------- */
+main{min-width:0}
+@media(max-width:920px){main{padding-top:22px}}
+.panel{display:none;animation:rise .42s cubic-bezier(.2,.7,.3,1)}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--magenta);font-weight:600;margin-bottom:11px;line-height:1.5}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,9vw,64px);line-height:1.02;letter-spacing:-.015em;margin-bottom:18px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,7vw,40px);line-height:1.09;margin-bottom:8px}
+.sub{color:var(--mute);font-size:15.5px;max-width:58ch;margin-bottom:32px}
+.sub em{font-style:italic;color:var(--paper)}
+@media(max-width:560px){.sub{font-size:15px;margin-bottom:26px}}
+.meta{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:30px 0}
+.meta div{flex:1;min-width:140px;padding:15px 18px 15px 0}
+.meta dt{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.meta dd{font-size:14.5px;font-weight:400}
+.note{border-left:2px solid var(--magenta);padding:3px 0 3px 18px;margin:0 0 28px;color:var(--mute);font-size:14.5px;max-width:62ch}
+.note strong{color:var(--paper);font-weight:500}
+
+
+/* ---------- gate ---------- */
+body.locked{background-image:
+  radial-gradient(780px 520px at 30% 24%,rgba(202,37,183,.30),transparent 66%),
+  radial-gradient(880px 600px at 92% 4%,rgba(0,155,253,.16),transparent 62%),
+  radial-gradient(720px 520px at 2% 98%,rgba(0,155,253,.13),transparent 60%)}
+body.locked .rail{display:none}
+body.locked .shell{grid-template-columns:1fr;max-width:820px;padding-top:8vh}
+@media(max-width:920px){body.locked .shell{padding-top:6vh}}
+.topband{display:none}
+body.locked .topband{display:block;background:#FFFFFF;width:100%}
+.tb-inner{max-width:872px;margin:0 auto;padding:20px 26px;display:flex;align-items:center}
+.tb-inner img{height:112px;width:auto;display:block}
+.tb-edge{display:flex;height:3px;width:100%}
+.tb-edge span:first-child{flex:1.7;background:var(--blue)}
+.tb-edge span:last-child{flex:1;background:var(--magenta)}
+@media(max-width:760px){.tb-inner{padding:16px 20px}.tb-inner img{height:88px}}
+@media(max-width:480px){.tb-inner{padding:13px 16px}.tb-inner img{height:70px}}
+.gate{max-width:60ch}
+.ident{display:flex;flex-wrap:wrap;gap:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:22px 0;margin:34px 0 30px;max-width:54ch}
+.ident div{flex:1;min-width:190px}
+.ident dt{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.ident .nm{font-family:var(--serif);font-size:23px;line-height:1.2;color:var(--paper);margin-bottom:3px}
+.ident .rl{font-size:13.5px;color:var(--mute);line-height:1.45}
+.ident .og{font-size:13.5px;color:var(--mute);line-height:1.45}
+.gate .kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--magenta);font-weight:600;margin-bottom:20px}
+.gate h1{font-size:clamp(38px,8.4vw,68px);line-height:1.02;margin-bottom:26px}
+.gate p{color:var(--mute);font-size:16.5px;line-height:1.62;max-width:54ch;margin-bottom:18px}
+.gate p strong{color:var(--paper);font-weight:400}
+.gate .rule{height:1px;background:var(--line);margin:34px 0 30px;max-width:54ch}
+.gfields{display:grid;gap:14px;max-width:400px}
+.gfields label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:7px}
+.gfields input:focus{border-color:var(--magenta)!important;background:rgba(202,37,183,.09)!important}
+.gate .go{background:var(--paper);color:var(--ink)}
+.gate .go:hover{box-shadow:0 0 0 3px rgba(202,37,183,.4)}
+.gate .gerr{color:#FF9A8B;font-size:13.5px;margin-top:14px;display:none;max-width:44ch}
+.gate .gerr.on{display:block}
+.gate .foot{font-size:12px;color:var(--dim);margin-top:26px;max-width:48ch;line-height:1.65}
+
+/* ---------- questions ---------- */
+.q{margin-bottom:34px;max-width:68ch}
+@media(max-width:560px){.q{margin-bottom:30px}}
+.q .stem{display:block;font-size:16.5px;line-height:1.45;margin-bottom:12px}
+@media(max-width:560px){.q .stem{font-size:16px}}
+.q .stem b{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--magenta);font-weight:400;margin-right:8px}
+.hint{font-size:13px;color:var(--dim);margin:-6px 0 12px;max-width:58ch}
+textarea,input[type=text]{width:100%;background:var(--lift);border:1px solid var(--line);border-radius:4px;color:var(--paper);
+  font-family:var(--sans);font-size:16px;font-weight:300;line-height:1.6;padding:13px 15px;transition:border-color .2s,background .2s;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue);background:rgba(0,155,253,.08)}
+textarea::placeholder,input::placeholder{color:var(--dim)}
+textarea{min-height:88px}textarea.tall{min-height:132px}
+
+/* chips + choice */
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--lift);border:1px solid var(--line);border-radius:999px;color:var(--mute);font-family:var(--sans);
+  font-size:14px;font-weight:400;padding:11px 18px;min-height:var(--tap);cursor:pointer;transition:all .16s;text-align:left}
+.opt:hover{border-color:var(--line2);color:var(--paper)}
+.opt.sel{background:rgba(0,155,253,.16);border-color:var(--blue);color:#fff}
+.opt.sel.mag{background:rgba(202,37,183,.18);border-color:var(--magenta)}
+.opt .rk{font-family:var(--serif);font-style:italic;color:var(--blue);margin-right:6px}
+@media(max-width:560px){.opt{font-size:13.5px;padding:10px 15px}}
+
+/* likert / matrix — same pattern, stacks natively */
+.grid-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);
+  border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:18px;gap:10px}
+.grow{margin-bottom:20px}
+.grow .gs{font-size:15px;color:var(--paper);margin-bottom:9px;line-height:1.4}
+.gopts{display:flex;gap:6px}
+.gopt{flex:1;min-width:0;background:var(--lift);border:1px solid var(--line);border-radius:4px;color:var(--mute);
+  font-family:var(--sans);font-size:12px;font-weight:500;padding:11px 4px;min-height:var(--tap);cursor:pointer;
+  transition:all .15s;text-align:center;line-height:1.25}
+.gopt:hover{background:var(--lift2);border-color:var(--line2);color:var(--paper)}
+.gopt.sel{background:rgba(0,155,253,.2);border-color:var(--blue);color:#fff}
+.gopt.sel.hi{background:rgba(202,37,183,.22);border-color:var(--magenta)}
+@media(max-width:560px){.gopt{font-size:11px;padding:10px 2px}.grow .gs{font-size:14.5px}}
+
+/* slider */
+.sld{display:flex;align-items:center;gap:16px;max-width:520px}
+.sld input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:var(--line);outline:none;padding:14px 0;background-clip:content-box}
+.sld input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);
+  cursor:pointer;border:4px solid var(--ink);box-shadow:0 0 0 2px var(--blue);transition:box-shadow .2s}
+.sld input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px rgba(0,155,253,.35)}
+.sld input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--paper);cursor:pointer;border:2px solid var(--blue)}
+.sld .val{font-family:var(--serif);font-size:36px;line-height:1;min-width:94px;text-align:right;flex:none}
+.sld .val small{font-family:var(--sans);font-size:12px;color:var(--dim);margin-left:4px;font-weight:400}
+.ends{display:flex;justify-content:space-between;max-width:520px;font-size:11.5px;color:var(--dim);margin-top:2px;padding-right:110px}
+@media(max-width:560px){.sld .val{font-size:30px;min-width:74px}.ends{padding-right:90px}}
+
+/* allocator */
+.alloc{max-width:580px}
+.arow{margin-bottom:16px}
+.arow .top{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px;gap:10px}
+.arow .top .pv{color:var(--paper);font-variant-numeric:tabular-nums;flex:none}
+.arow input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--line);outline:none;padding:12px 0;background-clip:content-box}
+.arow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--paper);cursor:pointer;border:4px solid var(--ink);box-shadow:0 0 0 2px var(--magenta)}
+.arow input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper);cursor:pointer;border:2px solid var(--magenta)}
+.bar{height:8px;border-radius:4px;background:var(--lift);overflow:hidden;display:flex;margin-top:14px}
+.bar span{height:100%;transition:width .25s}
+.tot{font-size:12px;color:var(--dim);margin-top:9px}.tot.over{color:#FFB48B}
+
+/* card deck */
+.deck{max-width:680px}
+.deck-hd{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--dim);margin-bottom:12px;gap:10px}
+.deck-hd b{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--paper);font-weight:400}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid var(--line2);
+  border-radius:6px;padding:32px 28px;min-height:150px;display:flex;align-items:center;
+  font-family:var(--serif);font-size:25px;line-height:1.3}
+@media(max-width:560px){.card{font-size:19.5px;padding:22px 18px;min-height:118px}}
+.card.flip{animation:flip .3s ease}
+@keyframes flip{0%{opacity:0;transform:translateX(24px) scale(.985)}100%{opacity:1;transform:none}}
+.sortbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+@media(min-width:660px){.sortbtns{grid-template-columns:repeat(4,1fr);gap:10px}}
+.sb{background:var(--lift);border:1px solid var(--line);border-radius:4px;color:var(--paper);padding:14px 8px;
+  min-height:60px;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1.3;transition:all .16s}
+.sb:hover{background:var(--lift2);border-color:var(--line2);transform:translateY(-2px)}
+.sb small{display:block;font-size:10.5px;color:var(--dim);font-weight:400;margin-top:3px}
+.sb[data-b=machine]:hover{border-color:var(--blue)}
+.sb[data-b=human]:hover{border-color:var(--magenta)}
+.deck-ft{display:flex;gap:16px;align-items:center;margin-top:13px;font-size:12.5px;color:var(--dim)}
+.deck-ft button{background:none;border:none;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:var(--sans);font-size:12.5px;padding:6px 0}
+.deck-ft button:hover{color:var(--mute)}
+.tally{display:flex;gap:3px;margin-top:13px;height:5px;border-radius:3px;overflow:hidden;background:var(--lift)}
+.tally span{transition:width .3s}
+
+/* reflection */
+.reflect{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:4px;padding:24px 24px;
+  margin:30px 0;background:rgba(0,155,253,.055);max-width:64ch;display:none}
+.reflect.on{display:block;animation:rise .5s cubic-bezier(.2,.7,.3,1)}
+.reflect .big{font-family:var(--serif);font-size:clamp(36px,11vw,54px);line-height:1;color:var(--blue);margin-bottom:7px}
+.reflect .lbl{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim);margin-bottom:13px;line-height:1.5}
+.reflect p{font-size:15px;color:var(--mute);max-width:54ch}
+.reflect p+p{margin-top:10px}.reflect strong{color:var(--paper);font-weight:500}
+
+/* nav */
+.nav{display:flex;gap:10px;align-items:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+button{font-family:var(--sans);font-size:14px;font-weight:500;border-radius:4px;cursor:pointer;transition:all .18s;border:1px solid transparent}
+.go{background:var(--paper);color:var(--ink);padding:14px 30px;min-height:var(--tap)}
+.go:hover{background:#fff;transform:translateY(-1px)}
+.go:disabled{opacity:.45;cursor:default;transform:none}
+.back{background:transparent;color:var(--mute);border-color:var(--line);padding:14px 22px;min-height:var(--tap)}
+.back:hover{color:var(--paper);border-color:var(--mute)}
+.ghost{background:none;border:none;color:var(--dim);padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
+.ghost:hover{color:var(--mute)}
+.spacer{flex:1}
+button:focus-visible,textarea:focus-visible,input:focus-visible,.ledger li:focus-visible,.opt:focus-visible,.gopt:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:600px){.nav{gap:8px}.go,.back{flex:1;padding:14px 16px}.spacer{display:none}.ghost{width:100%;text-align:center;padding-top:4px}}
+.err{color:#FF9A8B;font-size:14px;margin-top:14px;display:none}.err.on{display:block}
+footer{grid-column:1/-1;margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="topband"><div class="tb-inner"><img src="https://raw.githubusercontent.com/OptimaNovaAI/brand-assets/main/ONAILogowithOptimaNovaAIwords.png" alt="OptimaNova AI"></div><div class="tb-edge"><span></span><span></span></div></div>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/OptimaNovaAI/brand-assets/main/ONAILogo-no-background-LogoOnly.png" alt="">
+      <span>OptimaNova AI</span>
+    </div>
+    <ul class="ledger" id="ledger"><div id="fill"></div></ul>
+    <div class="saved" id="saved"><i></i> Saved On This Device</div>
+  </aside>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+var SCHEMA = {
+  version:"dcbf-discovery-v2",
+  supabase:{url:"https://ttwogroespltctnpjlrr.supabase.co",
+            key:"sb_publishable_oMeVFE9jVK7nUtGI2XJVGw_EBC_PcSz",
+            table:"dcbf_discovery_responses"},
+  storeKey:"dcbf_discovery_v2",
+  showScore:true,
+  client:{name:"Kirra Jarratt",org:"DC Bar Foundation",
+          session:"Wednesday, August 12 &middot; 3:00 PM ET",
+          minutes:"About 45 Minutes",consultant:"Joe Paul",email:"joepaul@optimanova.ai"},
+  gate:{kicker:"Discovery Session &middot; August 12, 2026",
+    logo:"https://raw.githubusercontent.com/OptimaNovaAI/brand-assets/main/ONAILogowithOptimaNovaAIwords.png",
+    forName:"Kirra L. Jarratt",forRole:"Chief Executive Officer",forOrg:"DC Bar Foundation",
+    byName:"Joe Paul",byRole:"Founder and Chief Executive Officer",byOrg:"OptimaNova AI",
+    h:"An Operation That<br>Runs Ahead Of You",
+    p1:"Right now your systems wait to be asked. Asana waits. Salesforce waits. Copilot waits. Every one of them is a place you have to remember to go, which means you are the thing they are all waiting on.",
+    p2:"The next version does not wait. It reads before you do, drafts in your voice, flags what is worth your judgment, and hands you the decision already framed. You spend the day deciding instead of retrieving.",
+    p3:"A vacancy, an open budget cycle, and a reorg in motion rarely arrive at the same time. Most executives spend a career backfilling roles someone else drew. <strong>You have a narrow window to design yours from the function up.</strong> This is the groundwork for that decision.",
+    phrase:"RUNS AHEAD",
+    foot:"Use the access phrase from my email. Everything you enter here is confidential and goes only to me."},
+  open:{eyebrow:"Before We Meet",title:"Your World,<br>On Paper",
+    sub:"Three things happen here. I see how your week actually runs, we find where your time is leaking, and we work out how the tools you already pay for start talking to each other.",
+    note:"<strong>Every Question Earns Its Place.</strong> Each one shapes what gets built, and what you put in becomes the evidence behind every recommendation I bring on Wednesday. Thin answers produce thin advice. Set aside forty-five minutes and work through it in one sitting. It saves as you go if you get pulled away."},
+
+  sections:[
+  {t:"The Week",eyebrow:"Section 01 &middot; 3 Minutes",h:"Your Week As It Actually Runs",
+   sub:"Not the calendar version. The real one.",reflect:"week",q:[
+    {id:"meeting_hours",type:"slider",stem:"In a normal week, roughly how many hours are you in meetings?",min:0,max:45,step:1,def:25,unit:"hrs",ends:["None","45+"]},
+    {id:"meetings_chosen",type:"slider",stem:"Of those hours, what share did you actually choose to be in?",min:0,max:100,step:5,def:40,unit:"%",ends:["None Of Them","All Of Them"]},
+    {id:"ceo_only_hours",type:"slider",stem:"How many hours a week go to work only you can do?",min:0,max:40,step:1,def:10,unit:"hrs",ends:["Almost None","40+"]},
+    {id:"peak_time",type:"choice",stem:"When do you do your best thinking?",
+     opts:["Before Anyone Else Is Up","Mid-Morning","Right After Lunch","Late Afternoon","After Everyone Logs Off","It Moves Around"]},
+    {id:"peak_thief",type:"chips",stem:"What usually takes that time from you? Check all that apply.",
+     opts:["Back-To-Back Meetings","Email","Ad Hoc Requests From Staff","Board Work","Travel","Nothing, I Protect It"]}
+  ]},
+
+  {t:"Where You Stand",eyebrow:"Section 02 &middot; 2 Minutes",h:"Where You Stand Today",
+   sub:"Seven statements. Tap how true each one feels right now. We will run these again at the close of the engagement so you can see exactly what moved.",q:[
+    {id:"baseline",type:"likert",stem:"How true is each of these today?",
+     scale:["Not At All","A Little","Somewhat","Mostly","Completely"],
+     rows:[
+      {k:"time_visibility",n:"I have a clear picture of where my week actually goes"},
+      {k:"systems_talk",n:"My systems talk to each other well enough"},
+      {k:"home_to_work",n:"What I have figured out about AI at home, I can actually use at work"},
+      {k:"trust_output",n:"I trust AI output enough to send it without reading it closely"},
+      {k:"team_pace",n:"My team is ready to move as fast as I want to move"},
+      {k:"deep_work",n:"The work only I can do gets the time it deserves"},
+      {k:"five_hours",n:"I know exactly what I would do with five more hours a week"}
+     ]}
+  ]},
+
+  {t:"The Inbox",eyebrow:"Section 03 &middot; 3 Minutes",h:"The Inbox",
+   sub:"You named four buckets on our call. Let us put numbers on them.",reflect:"inbox",q:[
+    {id:"email_volume",type:"choice",stem:"Roughly how many emails land in a normal day?",
+     opts:["Under 50","50 To 100","100 To 200","200 To 400","More Than 400"]},
+    {id:"time_allocation",type:"alloc",stem:"Split what arrives across these four.",
+     hint:"Drag until it feels about right. It does not need to total exactly 100.",
+     rows:[{k:"delete",n:"Delete On Sight",c:"#6E7CAA"},
+           {k:"community",n:"Community And Listserv",c:"#2E75B6"},
+           {k:"board",n:"Board",c:"#CA25B7"},
+           {k:"action",n:"Actually Needs Me",c:"#009BFD"}]},
+    {id:"inbox_zero_story",type:"choice",stem:"When did you last get close to a clear inbox?",
+     opts:["This Week","This Month","Sometime This Year","I Cannot Remember","Never Once"]},
+    {id:"sanelater_verdict",type:"choice",stem:"You mentioned cancelling SaneLater. What happened with it?",
+     opts:["Never Really Used It","Helped At First, Then Stopped","Hid Things I Needed","Just Another Folder To Check","Too Expensive For What It Did"]},
+    {id:"would_not_miss",type:"short",stem:"Name one sender or category you would not miss if it never reached you again.",ph:"A newsletter, a listserv, a standing report"},
+    {id:"email_omission",type:"text",stem:"Email did not appear on the written list you sent me, though it took most of our call. Oversight, or has something shifted?"}
+  ]},
+
+  {t:"The Role",eyebrow:"Section 04 &middot; The Card Sort &middot; 3 Minutes",h:"Deal Out The Role",
+   sub:"These are the seventeen duties written into your own EA job description, word for word. One card at a time, four choices. Go with your gut.",reflect:"sort",q:[
+    {id:"duty_sort",type:"sort",
+     buckets:[{k:"machine",n:"A Machine",d:"Software could carry this"},
+              {k:"delegate",n:"Someone Else",d:"A person, just not you"},
+              {k:"eliminate",n:"Nobody",d:"This should stop existing"},
+              {k:"human",n:"Only A Human",d:"Judgment, always"}],
+     cards:["Support the CEO on special projects, taking a leadership role as requested",
+            "Maintain the CEO's calendar and coordinate with contacts to schedule meetings",
+            "Manage CEO expenses, corporate card, and reimbursable tracking",
+            "Prepare background information and materials for the CEO's meetings and events",
+            "Monitor the CEO's incoming mail, calls, and voice messages, and advise on follow-up",
+            "Draft and edit correspondence: emails, memos, business letters",
+            "Keep the CEO appraised of assigned topics, current issues, and relevant events",
+            "Evaluate the success and efficiency of projects in the CEO's purview",
+            "Gather relevant data, conduct analysis, and formulate findings for the CEO",
+            "Provide administrative and logistical support for IOLTA and the CIR Program",
+            "Serve as the CEO's liaison to the Board of Directors and committee members",
+            "Lead meeting preparation for Board and committee meetings: agenda, logistics, materials",
+            "Staff Board meetings, record minutes, and assist with follow-up tasks",
+            "Provide staff management for the Governance Committee, including assignment tracking",
+            "Support board recruitment: relaying information and organizing candidate materials",
+            "Address miscellaneous administrative needs and Board member requests",
+            "Support the annual board retreat: logistics, surveys, communication"]},
+    {id:"ea_unwritten",type:"text",tall:true,
+     stem:"Now the part no job description would ever catch. What did she actually do that was never written down anywhere?"},
+    {id:"ea_already_miss",type:"short",stem:"Four days in, what do you already miss?"}
+  ]},
+
+  {t:"Work You Want Back",eyebrow:"Section 05 &middot; 4 Minutes",h:"The Work You Want Back",
+   sub:"You named four. Two you have already solved yourself with Claude. These go after the two you have not.",q:[
+    {id:"frustration_rank",type:"rank",stem:"Click these in order. Most want it gone first.",
+     opts:["RFP Review And Analysis","LinkedIn Posts","Quarterly CEO Reports","Monthly Newsletter Review"]},
+    {id:"task_pain",type:"matrix",stem:"For each one, how much of your own time does it actually eat?",
+     cols:["None Now","Under An Hour","Half A Day","A Full Day","More"],
+     rows:[{k:"rfp",n:"RFP Review And Analysis"},
+           {k:"linkedin",n:"LinkedIn Posts"},
+           {k:"quarterly",n:"Quarterly CEO Reports"},
+           {k:"newsletter",n:"Monthly Newsletter Review"}]},
+    {id:"rfp_frequency",type:"choice",stem:"How often do RFPs land on your desk?",
+     opts:["Weekly","A Few A Month","A Few A Quarter","In Waves, Then Nothing","Hard To Say"]},
+    {id:"rfp_trust_criteria",type:"chips",stem:"If something handed you a first pass on an RFP, what would have to be in it for you to trust it? Check all that apply.",
+     opts:["Cites The Source Text","Flags What It Is Unsure Of","Shows Its Reasoning","Scores Against Our Priorities","Short Enough To Read In Three Minutes","Names Who Else Should Weigh In"]},
+    {id:"rfp_walkthrough",type:"text",tall:true,
+     stem:"Walk me through one RFP from the moment it arrives to the moment you have a view on it.",
+     hint:"Take this one slowly. It is the process I will actually build from, so the more of the real sequence you give me, the more of it I can carry for you."},
+    {id:"linkedin_blocker",type:"chips",stem:"On LinkedIn, what actually stops you? Check all that apply.",
+     opts:["Not Sure What To Say","No Time To Write It","Second-Guessing The Tone","Nobody To Review It","Do Not Know If It Lands","Nothing, I Just Forget"]},
+    {id:"claude_vs_copilot",type:"text",
+     stem:"The quarterly report and the newsletter worked with Claude and did not work with Copilot. What made the difference?"}
+  ]},
+
+  {t:"Your Stack",eyebrow:"Section 06 &middot; 5 Minutes",h:"Making Your Stack Talk",
+   sub:"You listed twelve tools across work and home. This section is about which ones matter, which ones are dead weight, and where the handoffs break.",q:[
+    {id:"tool_cadence",type:"matrix",stem:"How often do you personally touch each of these?",
+     cols:["Daily","Weekly","Monthly","Rarely","Never"],
+     rows:[{k:"outlook",n:"Outlook"},{k:"teams",n:"Teams"},{k:"onenote",n:"OneNote"},
+           {k:"copilot",n:"Copilot"},{k:"asana",n:"Asana"},{k:"salesforce",n:"Salesforce"},
+           {k:"boardeffect",n:"BoardEffect"},{k:"claude",n:"Claude"},{k:"chatgpt",n:"ChatGPT"},
+           {k:"granola",n:"Granola"},{k:"notion",n:"Notion"}]},
+    {id:"handoff_pain",type:"chips",stem:"Which of these handoffs costs you the most time? Check all that apply.",
+     hint:"These are drawn from the tools you actually listed.",
+     opts:["Granola Notes Into Anything Actionable","OneNote Into Asana","Asana Into My Calendar",
+           "Salesforce Into Board Reporting","BoardEffect Into Outlook","Notion And OneNote Overlapping",
+           "Anything In Claude Into A DCBF System","Honestly, None Of Them Connect"]},
+    {id:"notes_winner",type:"choice",stem:"You use Granola and OneNote and Notion. Which one actually wins?",
+     hint:"You recommitted to OneNote recently. I want to know whether that stuck.",
+     opts:["OneNote, And I Mean It This Time","Granola, It Just Happens Automatically","Notion, For Anything Structured","They All Have A Piece","Nothing Wins, That Is The Problem"]},
+    {id:"copilot_rating",type:"likert",stem:"Copilot, honestly.",
+     scale:["Never","Rarely","Sometimes","Often","Always"],
+     rows:[{k:"cop_open",n:"I open Copilot when I have a task it could help with"},
+           {k:"cop_useful",n:"What it gives back is worth the time I spent asking"},
+           {k:"cop_trust",n:"I would let it touch something a board member sees"}]},
+    {id:"first_connection",type:"text",tall:true,
+     stem:"At home, Claude reaches into your Drive, Canva, Gmail, and Pinterest. At work it reaches nothing. If IT said yes tomorrow, what is the first thing you would connect it to at DCBF?",
+     hint:"This is the one that tells me what to build first."},
+    {id:"m365_license",type:"choice",stem:"Which Microsoft 365 license does DCBF hold?",
+     hint:"This decides what can actually be built inside your tenant. A guess is fine and I will confirm with IT.",
+     opts:["Business Standard","Business Premium","E3","E5","Nonprofit Grant Tier","No Idea, Ask IT"]},
+    {id:"it_objection",type:"choice",stem:"What is IT's real objection to Claude?",
+     hint:"Your read is enough. I will not quote you.",
+     opts:["Security And Data Handling","Cost","Control, They Want One Stack","Nobody Has Actually Said Out Loud","It Has Never Been Formally Asked"]}
+  ]},
+
+  {t:"The Human Line",eyebrow:"Section 07 &middot; 3 Minutes",h:"The Line That Stays Human",
+   sub:"Five agents, half a person, and a plant. This section is about the half a person.",q:[
+    {id:"never_automate",type:"chips",stem:"What would you never hand to a machine, even if it did the job well? Check all that apply.",
+     opts:["Anything A Board Member Sees First","Hard Conversations With Staff","Funding Decisions","Anything With My Name Signed To It","Relationship Follow-Up","Crisis Communication"]},
+    {id:"oversight",type:"likert",stem:"Two more, on how much rope you would give it.",
+     scale:["Never","Rarely","Sometimes","Usually","Always"],
+     rows:[{k:"draft_send",n:"An agent should be able to draft and I approve before it sends"},
+           {k:"auto_send",n:"An agent should be able to send routine things without me seeing them"}]},
+    {id:"half_a_person",type:"text",tall:true,
+     stem:"So what is the half a person? What are they responsible for that nothing else can carry?",
+     hint:"This is the one that decides the whole design. Worth taking your time on."},
+    {id:"error_catcher",type:"choice",stem:"When an agent gets something wrong, who catches it?",
+     opts:["Me","My Chief Of Staff","The Person I Have Not Hired Yet","Nobody, And That Worries Me","I Have Not Thought About It"]}
+  ]},
+
+  {t:"What You Are Building",eyebrow:"Section 08 &middot; Confidential &middot; 2 Minutes",h:"The Shape You Are Building Toward",
+   sub:"This lives with me and nowhere else. If any of it is better said out loud than typed, write one line here and we will go deeper Wednesday.",q:[
+    {id:"dfo_split",type:"chips",stem:"Which of these move to the Director of Finance and Operations? Check all that apply.",
+     opts:["Board Meeting Management","Governance Committee","Board Recruitment","Procurement","Systems And Vendor Management","Budget Process","Board Retreat","None Of It Yet"]},
+    {id:"dfo_timing",type:"choice",stem:"When does that hire happen relative to your budget cycle?",
+     opts:["Inside This Cycle","Next Cycle","Depends What The Audit Shows","Not Decided","Sooner Than The Budget Allows"]},
+    {id:"reorg_risk",type:"likert",stem:"On the reorg itself.",
+     scale:["Not At All","A Little","Somewhat","Mostly","Completely"],
+     rows:[{k:"chart_confident",n:"I am confident the org chart I drew is the right one"},
+           {k:"board_ready",n:"My board will follow me on this without a fight"},
+           {k:"budget_room",n:"The budget has room for what I actually need"}]},
+    {id:"who_knows",type:"short",stem:"Who inside DCBF knows we are working together, and who should not yet?"}
+  ]},
+
+  {t:"Worth It",eyebrow:"Section 09 &middot; 3 Minutes",h:"What Worth It Looks Like",
+   sub:"Last three. These carry the most weight and none of them have a right answer, which is exactly why I need yours.",
+   closing:"<strong>One loose end.</strong> Your Friday note with the subject line &ldquo;Tools&rdquo; asked whether I agreed with all of it, and nothing came through on my end. Resend it and I will have a view before Wednesday.",q:[
+    {id:"success_definition",type:"text",tall:true,stem:"Six weeks from now, what has to be true for you to say this was worth doing?"},
+    {id:"never_get_to",type:"text",tall:true,stem:"What is the thing you keep meaning to think about and never get to?"},
+    {id:"what_i_missed",type:"text",tall:true,stem:"What did I not ask that I should have?"}
+  ]}
+  ],
+  done:{h:"That Is Everything I Need.",
+    sub:"I will read it before Wednesday and build the session around what you wrote, so we spend the ninety minutes on the things only you can answer.",
+    note:"<strong>Wednesday, August 12, 3:00 to 4:30 PM ET.</strong> Zoom link is in your calendar invite. Come with nothing prepared."}
+};
+
+(function(){
+"use strict";
+var S=SCHEMA,C=S.client;
+var main=document.getElementById("main"),ledger=document.getElementById("ledger");
+var fill=document.getElementById("fill"),pip=document.getElementById("saved");
+var state={},at=0,sent=false,t0=Date.now();
+function el(t,c,h){var n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function plain(s){return String(s).replace(/<[^>]+>/g,"");}
+var pipT;
+function save(){try{localStorage.setItem(S.storeKey,JSON.stringify(state));pip.classList.add("on");
+  clearTimeout(pipT);pipT=setTimeout(function(){pip.classList.remove("on");},1900);}catch(e){}}
+try{state=JSON.parse(localStorage.getItem(S.storeKey)||"{}");}catch(e){state={};}
+
+function rSlider(q){
+  var w=el("div"),v=state[q.id]!=null?state[q.id]:q.def;state[q.id]=v;
+  var box=el("div","sld"),inp=el("input");
+  inp.type="range";inp.min=q.min;inp.max=q.max;inp.step=q.step;inp.value=v;inp.setAttribute("aria-label",plain(q.stem));
+  var out=el("div","val",v+(v>=q.max?"+":"")+"<small>"+q.unit+"</small>");
+  inp.addEventListener("input",function(){state[q.id]=+inp.value;
+    out.innerHTML=inp.value+(+inp.value>=q.max?"+":"")+"<small>"+q.unit+"</small>";save();});
+  box.appendChild(inp);box.appendChild(out);w.appendChild(box);
+  if(q.ends){var e=el("div","ends");e.appendChild(el("span",null,q.ends[0]));e.appendChild(el("span",null,q.ends[1]));w.appendChild(e);}
+  return w;
+}
+function rChoice(q){
+  var w=el("div","opts");
+  q.opts.forEach(function(o){var b=el("button","opt",esc(o));b.type="button";
+    if(state[q.id]===o)b.classList.add("sel");
+    b.addEventListener("click",function(){state[q.id]=o;save();
+      w.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");});b.classList.add("sel");});
+    w.appendChild(b);});
+  return w;
+}
+function rChips(q){
+  var w=el("div","opts");
+  if(!Array.isArray(state[q.id]))state[q.id]=[];
+  q.opts.forEach(function(o){var b=el("button","opt",esc(o));b.type="button";
+    if(state[q.id].indexOf(o)>-1)b.classList.add("sel","mag");
+    b.addEventListener("click",function(){var i=state[q.id].indexOf(o);
+      if(i>-1){state[q.id].splice(i,1);b.classList.remove("sel","mag");}
+      else{state[q.id].push(o);b.classList.add("sel","mag");}save();});
+    w.appendChild(b);});
+  return w;
+}
+function rRank(q){
+  var w=el("div","opts");
+  if(!Array.isArray(state[q.id]))state[q.id]=[];
+  function paint(){w.querySelectorAll(".opt").forEach(function(b){
+    var o=b.getAttribute("data-o"),i=state[q.id].indexOf(o);
+    b.classList.toggle("sel",i>-1);
+    b.innerHTML=(i>-1?'<span class="rk">'+(i+1)+"</span>":"")+esc(o);});}
+  q.opts.forEach(function(o){var b=el("button","opt");b.type="button";b.setAttribute("data-o",o);
+    b.addEventListener("click",function(){var i=state[q.id].indexOf(o);
+      if(i>-1)state[q.id].splice(i,1);else state[q.id].push(o);save();paint();});
+    w.appendChild(b);});
+  paint();return w;
+}
+/* likert + matrix share one renderer: statement, then a row of tappable cells */
+function rGrid(q,hi){
+  var w=el("div"),cols=q.scale||q.cols;
+  if(!state[q.id])state[q.id]={};
+  var lg=el("div","grid-legend");
+  lg.appendChild(el("span",null,cols[0]));
+  lg.appendChild(el("span",null,cols[cols.length-1]));
+  w.appendChild(lg);
+  q.rows.forEach(function(r){
+    var row=el("div","grow");
+    row.appendChild(el("div","gs",esc(r.n)));
+    var opts=el("div","gopts");
+    cols.forEach(function(c){
+      var b=el("button","gopt",esc(c));b.type="button";
+      b.setAttribute("aria-label",r.n+": "+c);
+      if(state[q.id][r.k]===c){b.classList.add("sel");if(hi)b.classList.add("hi");}
+      b.addEventListener("click",function(){state[q.id][r.k]=c;save();
+        opts.querySelectorAll(".gopt").forEach(function(x){x.classList.remove("sel","hi");});
+        b.classList.add("sel");if(hi)b.classList.add("hi");});
+      opts.appendChild(b);});
+    row.appendChild(opts);w.appendChild(row);});
+  return w;
+}
+function rAlloc(q){
+  var w=el("div","alloc");
+  if(!state[q.id]){state[q.id]={};q.rows.forEach(function(r){state[q.id][r.k]=25;});}
+  var bar=el("div","bar"),tot=el("div","tot");
+  function paint(){var sum=0;q.rows.forEach(function(r){sum+=+state[q.id][r.k]||0;});
+    bar.innerHTML="";q.rows.forEach(function(r){var s=el("span");s.style.background=r.c;
+      s.style.width=(sum?(state[q.id][r.k]/sum)*100:0)+"%";bar.appendChild(s);});
+    tot.textContent="Totals "+sum+"%";tot.classList.toggle("over",sum>115||sum<85);}
+  q.rows.forEach(function(r){
+    var row=el("div","arow"),top=el("div","top");
+    top.appendChild(el("span",null,esc(r.n)));
+    var pv=el("span","pv",state[q.id][r.k]+"%");top.appendChild(pv);row.appendChild(top);
+    var inp=el("input");inp.type="range";inp.min=0;inp.max=100;inp.step=5;inp.value=state[q.id][r.k];
+    inp.setAttribute("aria-label",r.n);
+    inp.addEventListener("input",function(){state[q.id][r.k]=+inp.value;pv.textContent=inp.value+"%";paint();save();});
+    row.appendChild(inp);w.appendChild(row);});
+  w.appendChild(bar);w.appendChild(tot);paint();return w;
+}
+function rSort(q,onChange){
+  var w=el("div","deck");
+  if(!state[q.id])state[q.id]={};
+  var idx=0;while(idx<q.cards.length&&state[q.id][idx])idx++;
+  var hd=el("div","deck-hd"),cardBox=el("div","card"),btns=el("div","sortbtns"),
+      ft=el("div","deck-ft"),undo=el("button",null,"Undo Last"),tally=el("div","tally");
+  undo.type="button";
+  var cols={machine:"#009BFD",delegate:"#2E75B6",eliminate:"#6E7CAA",human:"#CA25B7"};
+  function draw(){
+    var total=q.cards.length,done=Object.keys(state[q.id]).length;
+    hd.innerHTML="<span>Card <b>"+Math.min(idx+1,total)+"</b> of "+total+"</span><span>"+done+" sorted</span>";
+    if(idx>=total){cardBox.innerHTML='<span style="color:var(--blue)">All seventeen sorted.</span>';btns.style.display="none";}
+    else{cardBox.textContent=q.cards[idx];cardBox.classList.remove("flip");void cardBox.offsetWidth;cardBox.classList.add("flip");btns.style.display="";}
+    undo.style.display=done>0?"":"none";
+    var counts={},n=done||1;q.buckets.forEach(function(b){counts[b.k]=0;});
+    Object.keys(state[q.id]).forEach(function(k){if(counts[state[q.id][k]]!=null)counts[state[q.id][k]]++;});
+    tally.innerHTML="";q.buckets.forEach(function(b){var s=el("span");s.style.background=cols[b.k];
+      s.style.width=(counts[b.k]/n)*100+"%";tally.appendChild(s);});
+    onChange&&onChange();
+  }
+  q.buckets.forEach(function(b){
+    var bt=el("button","sb",esc(b.n)+"<small>"+esc(b.d)+"</small>");
+    bt.type="button";bt.setAttribute("data-b",b.k);
+    bt.addEventListener("click",function(){if(idx>=q.cards.length)return;
+      state[q.id][idx]=b.k;idx++;save();draw();});
+    btns.appendChild(bt);});
+  undo.addEventListener("click",function(){if(idx>0){idx--;delete state[q.id][idx];save();draw();}});
+  ft.appendChild(undo);
+  w.appendChild(hd);w.appendChild(cardBox);w.appendChild(btns);w.appendChild(tally);w.appendChild(ft);
+  draw();return w;
+}
+function rText(q){var t=el("textarea");if(q.tall)t.className="tall";
+  t.value=state[q.id]||"";if(q.ph)t.placeholder=q.ph;t.setAttribute("aria-label",plain(q.stem));
+  t.addEventListener("input",function(){state[q.id]=t.value;save();});return t;}
+function rShort(q){var t=el("input");t.type="text";t.value=state[q.id]||"";if(q.ph)t.placeholder=q.ph;
+  t.setAttribute("aria-label",plain(q.stem));
+  t.addEventListener("input",function(){state[q.id]=t.value;save();});return t;}
+
+function reflect(kind){
+  if(kind==="week"){
+    var h=+state.meeting_hours||0,ch=+state.meetings_chosen||0,only=+state.ceo_only_hours||0;
+    var un=Math.round(h*(1-ch/100));
+    return{big:un+" hrs",lbl:"In The Room Without Choosing To Be",
+      p:"You are in <strong>"+h+" hours</strong> of meetings a week and chose about <strong>"+ch+"%</strong> of them. That leaves roughly <strong>"+un+" hours</strong> a week you did not pick."+
+        (only?" Against <strong>"+only+" hours</strong> of work only you can do.":"")};
+  }
+  if(kind==="inbox"){
+    var a=state.time_allocation||{},sum=(+a.delete||0)+(+a.community||0)+(+a.board||0)+(+a.action||0);
+    if(!sum)return null;
+    var noise=Math.round(((+a.delete||0)+(+a.community||0))/sum*100);
+    return{big:noise+"%",lbl:"Arrives Needing Nothing From You",
+      p:"By your own split, about <strong>"+noise+"%</strong> of what lands in your inbox does not require Kirra. It requires a decision about whether it ever reaches Kirra."};
+  }
+  if(kind==="sort"){
+    var d=state.duty_sort||{},keys=Object.keys(d);
+    if(keys.length<4)return null;
+    var m=0,dl=0,x=0,hu=0;
+    keys.forEach(function(k){var v=d[k];if(v==="machine")m++;else if(v==="delegate")dl++;else if(v==="eliminate")x++;else hu++;});
+    var tot=keys.length,notYou=Math.round(((m+dl+x)/tot)*100);
+    return{big:notYou+"%",lbl:"Of The Role You Marked As Not Needing This Seat",
+      p:"Out of <strong>"+tot+"</strong> duties written into that job description, you put <strong>"+m+"</strong> on a machine, <strong>"+dl+"</strong> on someone else, and <strong>"+x+"</strong> on nobody at all. <strong>"+hu+"</strong> stayed human.",
+      p2:"That is the whole question in one number. Wednesday we spend on the "+hu+"."};
+  }
+  return null;
+}
+
+/* ---------- panel 0: the gate ---------- */
+document.body.classList.add("locked");
+var G=S.gate;
+var pg=el("section","panel");pg.classList.add("on");
+var gate=el("div","gate");
+gate.innerHTML='<div class="kicker">'+G.kicker+'</div><h1>'+G.h+'</h1>'+
+  '<p>'+G.p1+'</p><p>'+G.p2+'</p><p>'+G.p3+'</p>'+
+  '<div class="ident">'+
+    '<div><dt>Prepared For</dt><div class="nm">'+G.forName+'</div>'+
+      '<div class="rl">'+G.forRole+'</div><div class="og">'+G.forOrg+'</div></div>'+
+    '<div><dt>Prepared By</dt><div class="nm">'+G.byName+'</div>'+
+      '<div class="rl">'+G.byRole+'</div><div class="og">'+G.byOrg+'</div></div>'+
+  '</div>';
+var gf=el("div","gfields");
+gf.innerHTML='<div><label for="g_email">Your Email</label><input type="text" id="g_email" inputmode="email" autocomplete="email" placeholder="you@dcbarfoundation.org"></div>'+
+             '<div><label for="g_key">Access Phrase</label><input type="text" id="g_key" autocomplete="off" autocapitalize="characters" placeholder="From my email"></div>';
+gate.appendChild(gf);
+var gerr=el("div","gerr");gate.appendChild(gerr);
+var gnav=el("div","nav"),gbtn=el("button","go","Enter");gbtn.type="button";
+gnav.appendChild(gbtn);gate.appendChild(gnav);
+gate.appendChild(el("div","foot",G.foot));
+pg.appendChild(gate);main.appendChild(pg);
+
+function norm(v){return String(v||"").replace(/[^a-z0-9]/gi,"").toUpperCase();}
+function unlock(){
+  var em=document.getElementById("g_email").value.trim();
+  var kv=document.getElementById("g_key").value;
+  if(!em||em.indexOf("@")<0){gerr.textContent="I need an email address so I know where to send what comes out of this.";gerr.classList.add("on");return;}
+  if(norm(kv)!==norm(G.phrase)){gerr.textContent="That is not the phrase from my email. Check the note I sent you.";gerr.classList.add("on");return;}
+  gerr.classList.remove("on");
+  state.respondent_email=em;save();
+  document.body.classList.remove("locked");
+  show(1);
+}
+gbtn.addEventListener("click",unlock);
+gf.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();unlock();}});
+if(state.respondent_email){document.getElementById("g_email").value=state.respondent_email;}
+
+/* ---------- panel 1: orientation ---------- */
+var p0=el("section","panel");
+p0.innerHTML='<div class="eyebrow">'+S.open.eyebrow+'</div><h1>'+S.open.title+'</h1>'+
+  '<p class="sub">'+S.open.sub+'</p><div class="meta">'+
+  '<div><dt>Sections</dt><dd>'+S.sections.length+'</dd></div>'+
+  '<div><dt>Prompts</dt><dd id="qcount">&mdash;</dd></div>'+
+  '<div><dt>Time To Complete</dt><dd>'+C.minutes+'</dd></div>'+
+  '<div><dt>Saves As You Go</dt><dd>Leave And Come Back</dd></div></div>'+
+  '<div class="note">'+S.open.note+'</div>';
+var n0=el("div","nav"),b0=el("button","go","Begin");b0.type="button";
+b0.addEventListener("click",function(){show(2);});n0.appendChild(b0);p0.appendChild(n0);
+main.appendChild(p0);
+
+S.sections.forEach(function(sec,si){
+  var p=el("section","panel");
+  p.appendChild(el("div","eyebrow",sec.eyebrow));
+  p.appendChild(el("h2",null,sec.h));
+  if(sec.sub)p.appendChild(el("p","sub",sec.sub));
+  var refBox=null,upd=null;
+  if(sec.reflect){
+    refBox=el("div","reflect");
+    upd=function(){var r=reflect(sec.reflect);
+      if(!r){refBox.classList.remove("on");return;}
+      refBox.innerHTML='<div class="big">'+r.big+'</div><div class="lbl">'+r.lbl+'</div><p>'+r.p+'</p>'+(r.p2?'<p>'+r.p2+'</p>':'');
+      refBox.classList.add("on");};
+    p._upd=upd;
+  }
+  var num=0;
+  sec.q.forEach(function(q){
+    var box=el("div","q");
+    if(q.type!=="sort"){num++;box.appendChild(el("div","stem",'<b>'+num+'</b>'+q.stem));}
+    if(q.hint)box.appendChild(el("div","hint",q.hint));
+    var node;
+    switch(q.type){
+      case "slider":node=rSlider(q);break;
+      case "choice":node=rChoice(q);break;
+      case "chips": node=rChips(q); break;
+      case "rank":  node=rRank(q);  break;
+      case "alloc": node=rAlloc(q); break;
+      case "short": node=rShort(q); break;
+      case "likert":node=rGrid(q,true);break;
+      case "matrix":node=rGrid(q,false);break;
+      case "sort":  node=rSort(q,function(){if(S.showScore&&upd)upd();});break;
+      default:      node=rText(q);
+    }
+    box.appendChild(node);p.appendChild(box);
+    if(q.type==="sort"&&refBox)p.appendChild(refBox);
+  });
+  if(refBox&&!p.contains(refBox))p.appendChild(refBox);
+  if(sec.closing)p.appendChild(el("div","note",sec.closing));
+  var nav=el("div","nav"),bk=el("button","back","Back");bk.type="button";
+  bk.addEventListener("click",function(){show(si+1);});nav.appendChild(bk);
+  var last=si===S.sections.length-1;
+  var g=el("button","go",last?"Send To Joe":"Continue");g.type="button";
+  if(last){g.addEventListener("click",function(){submit(g,si);});nav.appendChild(g);
+    nav.appendChild(el("span","spacer"));
+    var pg=el("button","ghost","Send What I Have");pg.type="button";
+    pg.addEventListener("click",function(){submit(pg,si);});nav.appendChild(pg);}
+  else{g.addEventListener("click",function(){show(si+3);});nav.appendChild(g);}
+  p.appendChild(nav);
+  var e=el("div","err");e.id="err_"+si;p.appendChild(e);
+  main.appendChild(p);
+});
+
+var pd=el("section","panel");
+pd.innerHTML='<div class="eyebrow" style="color:var(--blue)">Received</div><h2>'+S.done.h+'</h2>'+
+  '<p class="sub" style="margin-top:16px">'+S.done.sub+'</p><div class="note">'+S.done.note+'</div>'+
+  '<p class="sub">If something occurs to you between now and then, email it to <span style="color:var(--blue)">'+C.email+'</span>. Half-formed is fine.</p>';
+main.appendChild(pd);
+
+document.getElementById("foot").innerHTML="Prepared by "+C.consultant+
+  ", Founder and Chief Executive Officer, OptimaNova AI &nbsp;&middot;&nbsp; August 2026<br>Confidential. Intended solely for the named recipient.";
+
+var panels=Array.prototype.slice.call(main.querySelectorAll(".panel"));
+S.sections.forEach(function(sec,i){
+  var li=el("li",null,sec.t);li.tabIndex=0;
+  li.addEventListener("click",function(){show(i+2);});
+  li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i+2);}});
+  ledger.appendChild(li);});
+var lis=Array.prototype.slice.call(ledger.querySelectorAll("li"));
+
+function show(i){
+  if(i<0||i>=panels.length)return;at=i;
+  panels.forEach(function(p,n){p.classList.toggle("on",n===i);});
+  lis.forEach(function(li,n){li.classList.toggle("here",n===i-2);li.classList.toggle("done",n<i-2);});
+  fill.style.height=(i<2?0:Math.min((i-2)/S.sections.length,1)*100)+"%";
+  if(S.showScore&&panels[i]&&panels[i]._upd)panels[i]._upd();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function submit(btn,si){
+  if(sent)return;
+  var d=state.duty_sort||{},keys=Object.keys(d),mach=0;
+  keys.forEach(function(k){if(d[k]==="machine")mach++;});
+  var cad=state.tool_cadence||{},touched=[];
+  Object.keys(cad).forEach(function(k){if(cad[k]&&cad[k]!=="Never")touched.push(k);});
+  var body={respondent_name:C.name,organization:C.org,instrument_version:S.version,
+    payload:state,duty_sort:keys.length?state.duty_sort:null,
+    duty_machine_count:keys.length?mach:null,duty_total_count:keys.length||null,
+    time_allocation:state.time_allocation||null,
+    tools_touched:touched.length?touched:null,
+    elapsed_seconds:Math.round((Date.now()-t0)/1000),
+    user_agent:navigator.userAgent.slice(0,220)};
+  ["meeting_hours","meetings_chosen","ceo_only_hours","email_volume","inbox_zero_story",
+   "would_not_miss","email_omission","ea_unwritten","ea_already_miss","rfp_frequency",
+   "rfp_walkthrough","claude_vs_copilot","m365_license","onenote_usage","it_objection",
+   "half_a_person","error_catcher","dfo_timing","who_knows","success_definition",
+   "never_get_to","what_i_missed"].forEach(function(k){
+     var v=state[k];if(v!=null&&v!=="")body[k]=String(v);});
+  var filled=Object.keys(state).filter(function(k){var v=state[k];
+    return v!=null&&v!==""&&!(Array.isArray(v)&&!v.length)&&
+           !(typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length);}).length;
+  body.progress_pct=Math.min(100,Math.round(filled/34*100));
+  body.is_complete=body.progress_pct>=85;
+  btn.disabled=true;var was=btn.textContent;btn.textContent="Sending";
+  var errBox=document.getElementById("err_"+si);errBox.classList.remove("on");
+  fetch(S.supabase.url+"/rest/v1/"+S.supabase.table,{method:"POST",
+    headers:{apikey:S.supabase.key,Authorization:"Bearer "+S.supabase.key,
+             "Content-Type":"application/json",Prefer:"return=minimal"},
+    body:JSON.stringify(body)
+  }).then(function(r){if(!r.ok)throw new Error(r.status);
+    sent=true;try{localStorage.removeItem(S.storeKey);}catch(e){}
+    show(panels.length-1);
+    lis.forEach(function(li){li.classList.add("done");li.classList.remove("here");});
+    fill.style.height="100%";
+  }).catch(function(){btn.disabled=false;btn.textContent=was;
+    errBox.textContent="That did not go through. Try once more, or email your answers straight to "+C.email+" and nothing is lost.";
+    errBox.classList.add("on");});
+}
+document.addEventListener("keydown",function(e){
+  if(!(e.metaKey||e.ctrlKey))return;
+  if(e.key==="ArrowRight"&&at<panels.length-2){e.preventDefault();show(at+1);}
+  if(e.key==="ArrowLeft"&&at>0){e.preventDefault();show(at-1);}});
+var prompts=0;
+S.sections.forEach(function(sec){sec.q.forEach(function(q){prompts++;});});
+var qc=document.getElementById("qcount");if(qc)qc.textContent=prompts;
+show(0);
+})();
+</script>
+</body>
+</html>
